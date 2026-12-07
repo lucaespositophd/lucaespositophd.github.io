@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca Esposito</title>
+<meta name="description" content="Luca Esposito, Research Fellow in Economics at the University of Foggia. Energy policy, environmental econometrics and innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and elegant: a faculty page at a research university
+   IDEA a printed academic CV, set with care: ruled sections, hanging years, a quiet portrait
+   PICTURE the portrait beside the name, with the citation record drawn as a small bar series
+   COLOUR pure white, near-black ink, one deep burgundy for links and marks; night is charcoal with rose
+   TYPE Newsreader for names and headings + Inter for text
+   LAYOUT laptop: portrait left, name, bio and record right, then sections with headings in a left column; phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);
+--ink:light-dark(#141414,#ececea);
+--soft:light-dark(#5b5b5b,#a7a7a3);
+--faint:light-dark(#8a8a8a,#7c7c79);
+--rule:light-dark(#e4e4e1,#2b2c2e);
+--tint:light-dark(#f6f4f3,#1a1b1d);
+--acc:light-dark(#8c1d40,#e58aa5);
+--acc2:light-dark(#f3e4e9,#3a2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6vw,68px);line-height:1.02;margin:0 0 10px}
+h2{font-size:clamp(28px,3vw,34px);line-height:1.1;margin:0}
+h3{font-size:20px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:64px}
+.brand{font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--ink);font-weight:500}
+.brand:hover{text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:0 2px}
+nav a{display:inline-block;padding:10px 10px;color:var(--soft);font-size:14.5px;font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,5vw,64px);align-items:start}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.portrait figcaption{font-size:13px;color:var(--faint);margin-top:10px}
+.role{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,2.2vw,25px);line-height:1.35;color:var(--soft);margin:0 0 22px}
+.role b{color:var(--ink);font-weight:500}
+.bio{max-width:78ch;font-size:16.5px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:4px;color:var(--ink);font-weight:500;font-size:14.5px;background:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] .btn.main{color:#121314}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{color:#121314}}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.record{display:grid;grid-template-columns:repeat(4,max-content);gap:0 36px;align-items:end;border-top:1px solid var(--ink);padding-top:18px}
+.stat b{display:block;font-family:Newsreader,Georgia,serif;font-size:38px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.cites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:84px;justify-self:end;width:min(100%,240px)}
+.cites div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--soft)}
+.cites i{display:block;width:100%;background:var(--acc);border-radius:2px 2px 0 0;margin:2px 0 4px}
+.cites div:not(:last-child) i{opacity:.45}
+.src{grid-column:1/-1;font-size:13px;color:var(--faint);margin-top:12px}
+section.sec{border-top:1px solid var(--rule)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px 56px;padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
+.sec h2+p{color:var(--soft);font-size:14.5px;margin-top:10px}
+.interests{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.interests li{padding:8px 14px;background:var(--acc2);color:var(--ink);border-radius:3px;font-size:15px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.themes p{color:var(--soft);font-size:15.5px;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.tools input{flex:1 1 220px;min-height:44px;font:16px Inter,Arial,sans-serif;padding:0 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.chip{min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--soft);font:500 14px Inter,Arial,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{font-size:13px;color:var(--faint);margin:6px 0 10px}
+.year{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 20px;border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.year>h3{font-size:26px;color:var(--faint);line-height:1}
+.pub{padding-bottom:18px}
+.pub .t{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.3;color:var(--ink)}
+.pub .t:hover{color:var(--acc)}
+.pub .a{font-size:14.5px;color:var(--soft);margin-top:3px}
+.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:14.5px;color:var(--soft)}
+.pub .v em{color:var(--ink)}
+.pub .k{font-size:12.5px;color:var(--acc);font-weight:600;margin-left:6px}
+.pub .c{font-size:13px;color:var(--faint);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;padding-top:4px}
+.empty{color:var(--soft);padding:20px 0}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.list li:first-child{border-top:1px solid var(--rule)}
+.list .w{font-weight:500}
+.list .d{grid-column:1;color:var(--soft);font-size:14.5px}
+.list .y{grid-column:2;grid-row:1/3;font-size:13.5px;color:var(--faint);white-space:nowrap;text-align:right}
+.sub{font-family:Newsreader,Georgia,serif;font-size:21px;margin:30px 0 10px}
+.sub:first-child{margin-top:0}
+.talks{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 20px;border-top:1px solid var(--rule);padding:16px 0}
+.talks h3{font-size:24px;color:var(--faint);line-height:1}
+.talks ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.talks .t{font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.3}
+.talks .d{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.contact dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 28px}
+.contact dt{color:var(--soft);font-size:14.5px}
+.contact dd{margin:0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);font-size:13.5px;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:32px}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{border-top:1px solid var(--rule);padding:22px 0}
+.posts li:last-child{border-bottom:1px solid var(--rule)}
+.posts time,.post time{display:block;font-size:13.5px;color:var(--faint);margin-bottom:6px}
+.posts a.t{font-family:Newsreader,Georgia,serif;font-size:26px;line-height:1.2;color:var(--ink)}
+.posts a.t:hover{color:var(--acc)}
+.posts p{color:var(--soft);margin:8px 0 0;max-width:68ch}
+.back{font-size:14.5px;font-weight:500}.post{max-width:68ch}
+.post h1{font-size:clamp(34px,4.4vw,48px);margin-bottom:12px}
+.post .lead{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.45;color:var(--soft);margin-bottom:24px}
+.post p{font-size:17px;line-height:1.7}
+p,.themes p,.list .d,.talks .d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.view{display:none}
+.view.on{display:block}
+main{min-height:calc(100svh - 160px)}
+nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+section.sec.on{border-top:0}
+@media(max-width:900px){.sec .wrap{grid-template-columns:minmax(0,1fr)}.record{grid-template-columns:repeat(4,max-content);gap:12px 28px}.cites{grid-column:1/-1;justify-self:start}}
+@media(max-width:640px){header.bar{position:static}.intro{grid-template-columns:minmax(0,1fr)}.portrait{max-width:240px}.themes,.two{grid-template-columns:minmax(0,1fr)}.record{grid-template-columns:repeat(2,minmax(0,1fr))}.year,.talks{grid-template-columns:minmax(0,1fr)}.year>h3,.talks h3{margin-bottom:10px}.pub{grid-template-columns:minmax(0,1fr)}.pub .c{text-align:left;padding-top:2px}.list li{grid-template-columns:minmax(0,1fr)}.list .y{grid-column:1;grid-row:auto;text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#about">Luca Esposito</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#cv">Education</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#blog">Blog</a></li>      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="view" id="about">
+<div class="wrap intro">
+  <div>
+    <h1>Luca Esposito</h1>
+    <p class="role"><b>Research Fellow in Economics</b><br>Department of Economics, University of Foggia</p>
+    <div class="bio">
+      <p>I am an economist working on energy policy, environmental econometrics and innovation. My research asks how the energy transition unfolds across regions and markets: the deployment of renewables and biogas, the links between innovation and decarbonisation, energy and commodity markets under uncertainty, and the well-being of the communities involved. In my empirical work I use Python, Stata, R and RStudio, and MATLAB.</p>
+      <p>At Foggia I work on the economic analysis of energy markets, after a fellowship on the PRIN project ClimeTransition in 2025. I hold a Doctor of Economics degree from the University of Salerno and a Doctor of Social Sciences degree, major in Environmental Policy, from the University of Eastern Finland, and I studied climate change and economic development at Justus-Liebig-Universität Gießen. I hold the Italian National Scientific Qualification (ASN) as Associate Professor in Economic Policy (13/A2).</p>
+      <p>I have collaborated with universities and research institutions in Finland, the United Kingdom, the United States, China, India, Pakistan and Tunisia, as well as across Italy. I review for several international journals and for the Swiss National Science Foundation, and I have edited special issues on renewable energy, green innovation and machine learning for the energy transition.</p>
+    </div>
+    <div class="links">
+      <a class="btn main" href="https://scholar.google.com/citations?user=-o3vN3MAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.9 2.7 4 6 4s6-2.1 6-4v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+      <a class="btn" href="mailto:luca.esposito@unifg.it">luca.esposito@unifg.it</a>
+      <a class="btn" href="https://fi.linkedin.com/in/luca-esposito-259206a7">LinkedIn</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sec view"id="research">
+  <div class="wrap">
+    <div><h2>Research</h2><p>Main lines of work and the questions behind them.</p></div>
+    <div>
+      <ul class="interests"><li>Energy policy</li><li>Environmental econometrics</li><li>Innovation</li><li>Economic policy</li></ul>
+      <div class="themes" id="themes"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec view"id="publications">
+  <div class="wrap">
+    <div><h2>Publications</h2><p>Full record from Google Scholar.</p></div>
+    <div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search titles, co-authors or journals" aria-label="Search publications">
+        <div id="filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div id="pubs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec view"id="teaching">
+  <div class="wrap">
+    <div><h2>Teaching</h2><p>Courses, guest lectures and teaching support in Italy, Finland and the United Kingdom.</p></div>
+    <div id="teach"></div>
+  </div>
+</section>
+
+<section class="sec view"id="talks">
+  <div class="wrap">
+    <div><h2>Conferences and talks</h2><p>Papers presented, sessions chaired and events organised.</p></div>
+    <div id="talklist"></div>
+  </div>
+</section>
+
+<section class="sec view"id="cv">
+  <div class="wrap">
+    <div><h2>Education and awards</h2><p>Degrees, research training and recognition.</p></div>
+    <div class="two">
+      <div><h3 class="sub">Education</h3><ul class="list" id="edu"></ul>
+        <h3 class="sub">Advanced courses</h3><ul class="list" id="adv"></ul>
+        <h3 class="sub">Software</h3><p style="border-top:1px solid var(--rule);padding-top:14px">Python, Stata, R and RStudio, MATLAB</p></div>
+      <div><h3 class="sub">Qualification</h3><ul class="list"><li><span class="w">National Scientific Qualification as Associate Professor</span><span class="d">Sector 13/A2 Economic Policy, Italian Ministry of University and Research</span><span class="y">2026</span></li></ul>
+        <h3 class="sub">Positions</h3><ul class="list" id="pos"></ul>
+        <h3 class="sub">Awards and projects</h3><ul class="list" id="awards"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec view" id="service">
+  <div class="wrap">
+    <div><h2>Service and collaborations</h2><p>Editorial work, peer review and research networks.</p></div>
+    <div>
+      <h3 class="sub">Special issues</h3>
+      <ul class="list" id="si"></ul>
+      <h3 class="sub">Peer review</h3>
+      <ul class="list">
+        <li><span class="w">Swiss National Science Foundation</span><span class="d">Reviewer of research proposals</span><span class="y"></span></li>
+        <li><span class="w">International journals</span><span class="d">Referee for several international journals in energy, environmental and applied economics</span><span class="y"></span></li>
+      </ul>
+      <h3 class="sub">Collaborations</h3>
+      <p id="collab" style="max-width:none;border-top:1px solid var(--rule);padding-top:14px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec view" id="blog">
+  <div class="wrap">
+    <div><h2>Marginal Notes</h2><p>Short essays on energy, environment and economic policy.</p></div>
+    <div><ul class="posts" id="posts"></ul></div>
+  </div>
+</section>
+
+<section class="sec view" id="post">
+  <div class="wrap">
+    <div><a class="back" href="#blog">← Marginal Notes</a></div>
+    <article class="post" id="postbody"></article>
+  </div>
+</section>
+
+<section class="sec view contact" id="contact">
+  <div class="wrap">
+    <div><h2>Contact</h2><p>Happy to discuss research collaborations, seminars and thesis supervision.</p></div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:luca.esposito@unifg.it">luca.esposito@unifg.it</a></dd>
+      <dt>Address</dt><dd>Department of Economics, University of Foggia<br>Via Romolo Caggese 1, 71121 Foggia, Italy</dd>
+      <dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=-o3vN3MAAAAJ&amp;hl=en">scholar.google.com/citations?user=-o3vN3MAAAAJ</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://fi.linkedin.com/in/luca-esposito-259206a7">linkedin.com/in/luca-esposito-259206a7</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Luca Esposito</span><span>Department of Economics, University of Foggia</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* type: a = journal article, c = book chapter, o = other */
+const P=[
+[2026,'a',"Rewiring the Circular Economy Through AI-Informed Pathways: Structural and Distributional Drivers of Environmental Outcomes in the European Union","C. Magazzino, F. Anobile, L. Esposito, T. Gattone","Business Strategy and the Environment",0],
+[2026,'a',"The Geography of Third Sector Associations in Finland: Urban–Rural Differences?","T. Makkonen, L. Esposito, S. Rautiainen","Voluntas: International Journal of Voluntary and Nonprofit Organizations",0],
+[2026,'a',"Monetary shocks and market sensitivity: Mapping interdependence in the energy-commodity nexus","L. Esposito, M. Tedeschi","The North American Journal of Economics and Finance",0],
+[2026,'a',"Beyond the Wind: Mapping Externalities and Their Role in Shaping Willingness To Pay for Wind Energy","G. De Pascale, L. Esposito, M. Riefolo, A. Romagno","Journal of Economic Surveys",0],
+[2026,'a',"Exploring the link between Religion and Subjective Well-Being in Europe. Are Education and Innovation the Third Wheel?","L. Aldieri, P. Autiero, L. Esposito","Socio-Economic Planning Sciences",0],
+[2026,'a',"When innovation meets regulation: reducing carbon intensity in Europe","S.R. Diriba, L. Esposito, M. Tedeschi","Finance Research Letters",1],
+[2025,'a',"The twin innovation-renewable energy production of Italian provinces: New evidence from spatial panel analysis","M. Cipollina, G. De Pascale, L. Esposito","Energy Policy 206, 114799",14],
+[2025,'a',"Environmental awareness and pro-environmental behavior impact on renewables investments: A moderating role of environmental concerns","L. Esposito, R.N.U.D. Jalal","Socio-Economic Planning Sciences 101, 102256",19],
+[2025,'a',"Digital Technology Deployment and Improved Corporate Performance: Evidence from the Manufacturing Sector in China","L. Cheng, R. Ma, X. Chen, L. Esposito","Information 16(9), 781",0],
+[2025,'a',"The role of GHG emissions on capital accumulation in emerging countries. A dynamic analysis on BICS economies","L. Esposito, M. Tedeschi","International Review of Financial Analysis 105, 104416",4],
+[2025,'a',"Nexus between enterprise innovation and viability: strategic differentiation of China manufacturing sector unveils the truth","Z. Chi, F. Jiang, L. Yan, C. Wang, X. Chen, L. Esposito","Environment, Development and Sustainability 27(3), 7757–7778",7],
+[2025,'a',"Overview of rural credit environment in China: Measurement logic, evaluation system, and case analysis","X. Chen, Z. Gu, L. Esposito, J. Lv","Evaluation and Program Planning 108, 102519",1],
+[2025,'o',"An Energy Transition with Different Paces: Exploring European Energy Trends Through a GIS Analysis","L. Esposito, M. Azarmi et al.","Technological Evolution",3],
+[2025,'a',"Circular Bioeconomy and Sustainable Development in the Global South: A Comprehensive Review and Future Research Agenda","L. Esposito, K.S. Dhayal, C. Barra","International Review of Environmental and Resource Economics",1],
+[2025,'a',"How Does State Fragility Drive Environmental Degradation? A Multidimensional Analysis of Governance and Socio-Economic Vulnerabilities","C. Barra, L. Esposito, P.M. Falcone","Kyklos",7],
+[2025,'a',"Does climate and economic uncertainties influence inflation? Evidence from a comparative study between US and Euro Area","L. Esposito, M. Tedeschi","Eurasian Economic Review",2],
+[2025,'a',"Mapping the Hotspots and New Trends of Online Teaching Evaluation: Evidence from Bibliometric Visualized Analysis","W. An et al., with L. Esposito","SAGE Open",0],
+[2025,'a',"Innovation and Happiness: Panel Data Evidence from 17 European Countries","L. Aldieri, S.R. Diriba, L. Esposito, T. Makkonen, C.P. Vinci","Italian Economic Journal",2],
+[2024,'a',"From economic wealth to well-being: exploring the importance of happiness economy for sustainable development through systematic literature review","S. Agrawal, N. Sharma, K.S. Dhayal, L. Esposito","Quality & Quantity 58(6), 5503–5530",47],
+[2024,'a',"From manure to megawatts: Navigating the sustainable innovation solution through biogas production from livestock waste for harnessing green energy for green economy","M. Brahmi, B. Bruno, K.S. Dhayal, L. Esposito, A. Parziale","Heliyon 10(14)",61],
+[2024,'a',"Top of tide: Nexus between organization agility, digital capability and top management support in SME digital transformation","M. Zhang, X. Chen, H. Xie, L. Esposito, A. Parziale, S. Taneja, A. Siraj","Heliyon 10(10)",108],
+[2024,'o',"Corrigendum to “Renewable energy consumption and per capita income: An empirical analysis in Finland”","L. Esposito","Renewable Energy 228, 120562",0],
+[2024,'o',"An analysis of renewable energy policies, markets, and resources, through an econometric approach: a comparative study on Italy and Finland","L. Esposito","Doctoral dissertation, University of Eastern Finland",0],
+[2024,'c',"Energia sostenibile e lavoro: la rivoluzione dei green jobs nelle comunità energetiche","G. Romagnoli, L. Esposito","In: Energie di Comunità: le comunità energetiche rinnovabili per un futuro sostenibile",0],
+[2023,'a',"Addressing challenges and outcomes in the biogas sector: an analysis of efficiency, economic savings, and environmental impacts using an advanced SWOT model","L. Esposito, C. Vecchio, G. Cattaneo, Z. Gu, E. Scotto di Perta","Energies 16(21), 7413",14],
+[2023,'a',"Energy transition and public behavior in Italy: A structural equation modeling","A. Ali, L. Esposito, A. Gatto","Resources Policy 85, 103945",26],
+[2023,'a',"The role of greener innovations in promoting financial inclusion to achieve carbon neutrality: an integrative review","M. Brahmi, L. Esposito, A. Parziale, K.S. Dhayal, S. Agrawal, A.K. Giri, N.T. Loan","Economies 11(7), 194",73],
+[2023,'a',"Overview of policy and market dynamics for the deployment of renewable energy sources in Italy: Current status and future prospects","L. Esposito, G. Romagnoli","Heliyon 9(7)",34],
+[2023,'a',"Renewable energy consumption and per capita income: An empirical analysis in Finland","L. Esposito","Renewable Energy 209, 558–568",41],
+[2023,'a',"Mapping the significance of green venture capital for sustainable development: A systematic review and future research agenda","K.S. Dhayal, A.K. Giri, L. Esposito, S. Agrawal","Journal of Cleaner Production 396, 136489",104],
+[2023,'c',"The importance of innovation diffusion in the renewable energy sector","L. Esposito, M. Brahmi, M. Joshi","In: Exploring Business Ecosystems and Innovation Capacity Building in Global Economics, IGI Global, 283–302",16],
+[2023,'c',"Value creation through innovation: Renewable energy community","L. Esposito, M. Brahmi","In: Exploring Business Ecosystems and Innovation Capacity Building in Global Economics, IGI Global, 315–330",11],
+[2022,'a',"La transizione verso un’Europa a impatto zero. Un’analisi regionale sul rapporto tra energie rinnovabili ed emissioni","L. Esposito","Regional Economy 6(Q2), 24–32",0],
+[2022,'a',"Management the new innovation source of energy biogas: a project spider case study","L. Esposito","International Journal of Technology Transfer and Commercialisation 19(1), 117–126",2]
+].map(([y,k,t,a,v,c])=>({y,k,t,a,v,c}));
+
+
+/* research themes */
+const TH=[
+ ['Renewable energy and growth','How renewable consumption relates to income and emissions in Finland, Italy and European regions, and how fast different countries move through the transition.'],
+ ['Innovation and the green transition','The joint dynamics of innovation and renewable production across Italian provinces, and how regulation and innovation reduce carbon intensity in Europe.'],
+ ['Biogas and the circular bioeconomy','Economic and environmental performance of the biogas sector, livestock waste as an energy source, and the circular bioeconomy in the Global South.'],
+ ['Energy markets and uncertainty','Monetary shocks, climate and economic uncertainty and their transmission to inflation, energy futures and commodity markets.'],
+ ['Wind energy and its externalities','What people are willing to pay for wind energy, the externalities that shape acceptance, and end-of-life pathways for turbines.'],
+ ['Well-being, institutions and regions','Happiness and innovation, religion and subjective well-being, state fragility and the environment, and the geography of the third sector in Finland.']];
+$('themes').innerHTML=TH.map(([h,d])=>`<div><h3>${h}</h3><p>${d}</p></div>`).join('');
+
+/* publications */
+const F=[['all','All'],['a','Journal articles'],['c','Book chapters'],['o','Other']];
+let kind='all';
+const scholar=t=>'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+t+'"');
+const bold=a=>esc(a).replace('L. Esposito','<b>L. Esposito</b>');
+const LAB={c:'Book chapter',o:''};
+const renderPubs=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const list=P.filter(p=>(kind==='all'||p.k===kind)&&(!q||(p.t+' '+p.a+' '+p.v).toLowerCase().includes(q)));
+ $('count').textContent=list.length===P.length?`${P.length} works`:`${list.length} of ${P.length} works`;
+ const years=[...new Set(list.map(p=>p.y))];
+ $('pubs').innerHTML=list.length?years.map(y=>`<div class="year"><h3>${y}</h3><div>${list.filter(p=>p.y===y).map(p=>`<div class="pub"><div><a class="t" href="${scholar(p.t)}">${esc(p.t)}</a><div class="a">${bold(p.a)}</div><div class="v"><em>${esc(p.v)}</em>${LAB[p.k]?`<span class="k">${LAB[p.k]}</span>`:''}</div></div></div>`).join('')}</div></div>`).join('')
+  :'<p class="empty">No works match this search.</p>';
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.k===kind);
+};
+$('filters').innerHTML=F.map(([k,l])=>`<button class="chip" type="button" data-k="${k}">${l}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;renderPubs()}});
+$('q').addEventListener('input',renderPubs);
+renderPubs();
+
+/* teaching */
+const T=[
+ ['Courses',[
+  ['Data Analysis Laboratory (taught in English)','PhD Programme in Economics and Finance of Territorial Sustainability and Well-Being, 41st cycle, University of Foggia','Lecturer'],
+  ['Analytics for Consumer Behavior (taught in English)','Department of Political and Communication Sciences, University of Salerno','Lecturer'],
+  ['Bioenergy Markets and Policy (taught in English)','University of Eastern Finland, Joensuu, with Prof. Blas Mola Yudego','Visiting lecturer'],
+  ['Geographical Thinking and Research (taught in English)','University of Eastern Finland, Joensuu, with Prof. Olli Lehtonen','Visiting lecturer']]],
+ ['Seminars and guest lectures',[
+  ['Spatial Econometric Models: From Theory to Practice','Seminar for research fellows and PhD students, School of Slavonic and East European Studies, University College London',''],
+  ['Production and Consumption of Energy; Water Resources Economics','Lectures in Economic, Industrial and Environmental Policy, University of Foggia','']]],
+ ['Teaching support',[
+  ['Econometrics; Economic, Industrial and Environmental Policy','Subject expert, Department of Economics, University of Foggia',''],
+  ['Economic Policy','Subject expert, Department of Economics and Statistics, University of Salerno',''],
+  ['Microeconomics, Macroeconomics, Economic Policy, Public Sector Microeconomics','Tutor, Department of Economics and Statistics, University of Salerno','']]]];
+$('teach').innerHTML=T.map(([h,rows])=>`<h3 class="sub">${h}</h3><ul class="list">${rows.map(([w,d,y])=>`<li><span class="w">${w}</span><span class="d">${d}</span><span class="y">${y}</span></li>`).join('')}</ul>`).join('');
+
+/* talks */
+const K=[
+ [2026,[
+  ['Where Blades Go to Die and How to Bring Them Back to Life: A Systematic Review of Circular End-of-Life Pathways for Wind Turbines','Fourth Wind Value Conference, Maynooth University, Ireland (with L. Aldieri)'],
+  ['In time of calm and crises. Do energy indices influence energy futures?','1st International Ordu Scientific Research Congress, Ordu University, Türkiye'],
+  ['Beyond the Wind: Mapping Externalities and Their Role in Shaping Willingness to Pay for Wind Energy','10th International Hagia Sophia Scientific Research Congress, Türkiye'],
+  ['The twin innovation-renewable energy production of Italian provinces','Workshop “Le transizioni nei sistemi territoriali”, University of Foggia'],
+  ['The impact of uncertainty dimensions on the EKC: revisiting the growth-environment nexus with quantile regression analysis','Workshop on the bio-based industry and the circular economy, University of Naples Parthenope']]],
+ [2025,[
+  ['Beyond the Wind: Mapping Externalities and Their Role in Shaping Willingness to Pay for Wind Energy','Third Wind Value Conference, University College Cork, Ireland'],
+  ['The twin innovation-renewable energy production of Italian provinces: New evidence from spatial panel analysis','22nd STOREP Conference, University of Molise, Termoli'],
+  ['Despite Repeated Warnings: The Influence of Climate and Economic Uncertainties on Inflation Components','13th IAERE Conference, Roma Tre University']]],
+ [2024,[
+  ['Do Energy Indices Influence Energy Futures? Evidence using a nonparametric causality-in-quantiles approach','RIBAF Conference, Università Cattolica del Sacro Cuore, Milan'],
+  ['Innovation and Well-Being: Insights from Panel Data across 17 European Countries','49th EBES Conference; also session chair, Applied Economics'],
+  ['Biogas enterprise for the development of rural areas: current status and future prospects in Italy','4th International Conference for Sustainable Resource Society'],
+  ['Can Renewable Energy Consumption Drive Sustainable Economic Growth? Evidence from Italy through a Granger Causality Test','10th International European Conference on Interdisciplinary Scientific Research'],
+  ['Biogas Production from Livestock Manure: A Review','International Halich Congress on Multidisciplinary Scientific Research']]],
+ [2023,[
+  ['A New Model of Circular Economy with Biogas: Food, Energy and Soil Fertility','5th International Food, Agriculture and Veterinary Sciences Congress; also session chair'],
+  ['Biogas from Animal Manure: A Case Study','6th International African Conference on Current Studies of Science, Technology and Social Sciences'],
+  ['European Researchers’ Night','Public outreach, University of Salerno']]],
+ [2022,[
+  ['Impact of the Different Types of Renewable Energy on Economic Growth: Supply and Demand Analysis','ICEEE, International Conference on Economics, Energy and Environment'],
+  ['Annual Conference of the Italian Trade Study Group (ITSG)','Organising committee, Department of Economics and Statistics, University of Salerno'],
+  ['European Researchers’ Night','Public outreach, University of Salerno']]]];
+$('talklist').innerHTML=K.map(([y,r])=>`<div class="talks"><h3>${y}</h3><ul>${r.map(([t,d])=>`<li><div class="t">${t}</div><div class="d">${d}</div></li>`).join('')}</ul></div>`).join('');
+
+/* education, positions, awards */
+const li=([w,d,y])=>`<li><span class="w">${w}</span><span class="d">${d}</span><span class="y">${y}</span></li>`;
+$('edu').innerHTML=[
+ ['Doctor of Social Sciences, major in Environmental Policy','University of Eastern Finland, Joensuu. Thesis: An analysis of renewable energy policies, markets, and resources, through an econometric approach: a comparative study on Italy and Finland','2024'],
+ ['Doctor of Economics','University of Salerno, Economics and Market and Business Policies. Thesis on renewable energy in Finland and Italy','2025'],
+ ['MSc in Economy, Government and Administration','University of Salerno. Experimental thesis on renewable energy and biogas: the case of C&amp;F Energy','2021'],
+ ['BA in Political Science and International Relations','University of Salerno. Thesis on marine energy','2019'],
+ ['Climate Change and Economic Development','Justus-Liebig-Universität Gießen, Germany','2022'],
+ ['Sustainability Management and Green Finance','Annual specialisation course, University of Salerno','2022']].map(li).join('');
+$('adv').innerHTML=['Financial Time Series and High-Frequency Econometrics','Innovation, Growth and International Production: Models and Data Analysis','Data Science: Web Scraping and Microeconometrics','Advanced Methods for Impact Evaluation','Nonlinear Panel Data Models','Bioeconomy School: Science, Economics, Business and Society','Multiscale Modelling and Ecological Macroeconomics','Data Analytics for Innovation and Sustainability'].map(t=>`<li><span class="w">${t}</span></li>`).join('');
+$('pos').innerHTML=[
+ ['Research Fellow, Economic Analysis of Energy Markets','Department of Economics, University of Foggia','Since 2026'],
+ ['Research Fellow, PRIN project ClimeTransition','Department of Economics, University of Foggia','2025'],
+ ['Researcher','Faculty of Science, Forestry and Technology, University of Eastern Finland','2024'],
+ ['Visiting Researcher','Karelian Institute, University of Eastern Finland','2022']].map(li).join('');
+$('awards').innerHTML=[
+ ['Best Project Award','Bioeconomy School: Science, Economics, Business and Society, for “BlueFuel: sustainable biohydrogen from coastal ecosystem”','2025'],
+ ['Letter of Recognition','Karelian Institute, University of Eastern Finland','2025'],
+ ['Research school, University of Tampere','Selected participant, Finland','2023']].map(li).join('');
+
+/* service */
+$('si').innerHTML=[
+ ['Clean Resources: The Role of Renewable Energy in Economic Growth and Mitigating Climate Change','Sustainability, MDPI','https://www.mdpi.com/journal/sustainability/special_issues/CRREEGMCC'],
+ ['The Role of Green Innovations and Renewable Energy Sources in Promoting Sustainable Economic Growth and Tackling Climate Change','Emerald Publishing','https://www.emeraldgrouppublishing.com/calls-for-papers/role-green-innovations-and-renewable-energy-sources-promoting-sustainable-economic'],
+ ['Machine Learning and the Renewable Energy Transition','Big Data and Cognitive Computing, MDPI','https://www.mdpi.com/journal/BDCC/special_issues/044QX3V6A4']]
+ .map(([t,j,u])=>`<li><a class="w" href="${u}">${t}</a><span class="d">${j}</span><span class="y">Guest editor</span></li>`).join('');
+$('collab').textContent=['University of Salerno','Marche Polytechnic University','Università Cattolica del Sacro Cuore, Milan','University of Naples Federico II','University of Genoa','National Research Council (CNR), Rome','University of Eastern Finland, Karelian Institute','University College London','University of Sheffield','Kean University, United States','Zhejiang University of Technology, China','Zhejiang Financial College, China','National Institute of Urban Affairs, India','Birla Institute of Technology and Science, Pilani, India','University of Lahore, Pakistan','University of Sfax, Tunisia'].join(' · ');
+
+/* blog: newest first; each post opens at #blog-<id>; body is a list of paragraphs */
+const POSTS=[
+ {id:'ai-energy',date:'2026-12-06',title:'Artificial intelligence runs on electricity',
+  lead:'The AI boom is also an energy story. The question for economists is not only how much power data centres will use, but who will pay for it.',
+  body:['According to the International Energy Agency, data centres used about 415 TWh of electricity in 2024, roughly 1.5% of global demand, and their consumption could more than double by 2030, with AI as the main driver. The global share is still small, but the load is highly concentrated: a few regions and a few grid nodes absorb most of the new demand.',
+   'This is where the economics becomes interesting. New data centres can push up wholesale prices and require costly investment in networks and generation. If those costs are spread across all consumers, households may end up subsidising the growth of AI through their bills. If, instead, data centres sign long-term contracts for new renewable capacity and offer flexibility to the grid, shifting part of their load to hours when power is cheap and abundant, they can ease the transition rather than slow it down.',
+   'The outcome is therefore a matter of rules: how grid costs are allocated, how connection queues are managed and how contracts are designed. My current research looks at these channels, and I will come back to them in future notes.']},
+ {id:'welcome',date:'2026-12-06',title:'Welcome to Marginal Notes',
+  lead:'A place for short, readable notes on the research behind my papers and on the energy questions of the moment.',
+  body:['Economists think at the margin: the next unit of energy produced, the next euro of investment, the next household that joins a renewable energy community. These notes take the same view. Each one looks at a single question, explains what the evidence says and why it matters for policy.',
+   'Here I will write plain-language summaries of new papers, comments on energy and environmental policy in Italy and Europe, short reports from conferences and seminars, and occasional material for students of data analysis and econometrics.',
+   'Comments and suggestions for topics are always welcome by email.']}];
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+$('posts').innerHTML=POSTS.map(p=>`<li><time datetime="${p.date}">${fmt(p.date)}</time><a class="t" href="#blog-${p.id}">${esc(p.title)}</a><p>${esc(p.lead)}</p></li>`).join('');
+
+/* one section at a time, chosen from the menu */
+const views=[...document.querySelectorAll('.view')];
+const show=()=>{
+ const id=location.hash.slice(1);
+ const post=id.startsWith('blog-')&&POSTS.find(p=>'blog-'+p.id===id);
+ if(post)$('postbody').innerHTML=`<time datetime="${post.date}">${fmt(post.date)}</time><h1>${esc(post.title)}</h1><p class="lead">${esc(post.lead)}</p>${post.body.map(t=>`<p>${esc(t)}</p>`).join('')}`;
+ const cur=post?$('post'):(views.find(v=>v.id===id&&v.id!=='post')||views[0]);
+ const navId=post?'blog':cur.id;
+ for(const v of views)v.classList.toggle('on',v===cur);
+ for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+navId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ document.title=cur.id==='about'?'Luca Esposito':'Luca Esposito · '+(post?post.title:(cur.querySelector('h2')?.textContent||''));
+ window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
