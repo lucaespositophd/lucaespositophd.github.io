@@ -120,6 +120,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 .post h1{font-size:clamp(34px,4.4vw,48px);margin-bottom:12px}
 .post .lead{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.45;color:var(--soft);margin-bottom:24px}
 .post p{font-size:17px;line-height:1.7}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+.share span{font-size:13.5px;color:var(--faint);margin-right:6px;letter-spacing:.04em;text-transform:uppercase}
+.share a,.share button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.share svg{width:15px;height:15px;fill:currentColor}
 p,.themes p,.list .d,.talks .d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .view{display:none}
 .view.on{display:block}
@@ -426,12 +431,32 @@ const POSTS=[
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
 $('posts').innerHTML=POSTS.map(p=>`<li><time datetime="${p.date}">${fmt(p.date)}</time><a class="t" href="#blog-${p.id}">${esc(p.title)}</a><p>${esc(p.lead)}</p></li>`).join('');
 
+/* share buttons under each post */
+const IC={
+ wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
+ li:'<svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.8v1.3c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19z"/></svg>',
+ x:'<svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>',
+ em:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+ ln:'<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z"/></svg>'};
+const shareBar=p=>{
+ const url=location.href.split('#')[0]+'#blog-'+p.id, u=encodeURIComponent(url), t=encodeURIComponent(p.title);
+ const a=(h,ic,l)=>`<a href="${h}" target="_blank" rel="noopener" aria-label="Share on ${l}">${IC[ic]}${l}</a>`;
+ return `<div class="share"><span>Share</span>`+
+  a(`https://wa.me/?text=${encodeURIComponent(p.title+' '+url)}`,'wa','WhatsApp')+
+  a(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`,'li','LinkedIn')+
+  a(`https://twitter.com/intent/tweet?text=${t}&url=${u}`,'x','X')+
+  a(`https://www.facebook.com/sharer/sharer.php?u=${u}`,'fb','Facebook')+
+  `<a href="mailto:?subject=${t}&body=${encodeURIComponent(p.title+'\n\n'+url)}" aria-label="Share by email">${IC.em}Email</a>`+
+  `<button type="button" data-url="${url}" onclick="navigator.clipboard.writeText(this.dataset.url).then(()=>{this.lastChild.textContent='Copied';setTimeout(()=>this.lastChild.textContent='Copy link',1800)})">${IC.ln}<span style="all:unset">Copy link</span></button></div>`;
+};
+
 /* one section at a time, chosen from the menu */
 const views=[...document.querySelectorAll('.view')];
 const show=()=>{
  const id=location.hash.slice(1);
  const post=id.startsWith('blog-')&&POSTS.find(p=>'blog-'+p.id===id);
- if(post)$('postbody').innerHTML=`<time datetime="${post.date}">${fmt(post.date)}</time><h1>${esc(post.title)}</h1><p class="lead">${esc(post.lead)}</p>${post.body.map(t=>`<p>${esc(t)}</p>`).join('')}`;
+ if(post)$('postbody').innerHTML=`<time datetime="${post.date}">${fmt(post.date)}</time><h1>${esc(post.title)}</h1><p class="lead">${esc(post.lead)}</p>${post.body.map(t=>`<p>${esc(t)}</p>`).join('')}${shareBar(post)}`;
  const cur=post?$('post'):(views.find(v=>v.id===id&&v.id!=='post')||views[0]);
  const navId=post?'blog':cur.id;
  for(const v of views)v.classList.toggle('on',v===cur);
